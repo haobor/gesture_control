@@ -1,0 +1,39 @@
+# 手部硬件
+hand:
+  port: "/dev/ttyUSB0"
+  baudrate: 460800
+  slave_id: 126       # Revo2: left=126(0x7E), right=127(0x7F)
+
+# 摄像头
+camera:
+  device_id: 0
+  fps: 30
+  resolution: [640, 480]
+
+# MediaPipe
+mediapipe:
+  model_complexity: 1    # 0=快, 1=均衡, 2=精确
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+
+# 手指角度映射参数
+mapping:
+  fingers:
+    # thumb: IP关节夹角(度), 伸直≈170°, 握拳≈40°
+    thumb:       { media_min: 170, media_max: 110,  sdk_max: 59  }
+    # thumb_aux: 拇指指尖到食指根部距离/手掌大小, 张开≈0.8, 收拢≈0.2
+    thumb_aux:   { media_min: 0.6, media_max: 0.4, sdk_max: 90  }
+    # index~pinky: PIP关节夹角(度), 伸直≈170°, 握拳≈30°
+    index:       { media_min: 170, media_max: 30,  sdk_max: 81  }
+    middle:      { media_min: 170, media_max: 30,  sdk_max: 81  }
+    ring:        { media_min: 170, media_max: 30,  sdk_max: 81  }
+    pinky:       { media_min: 170, media_max: 30,  sdk_max: 81  }
+
+  # 安全限幅
+  max_position: 950
+  min_position: 50
+
+  # 低通滤波
+  smoothing:
+    enabled: true
+    alpha: 0.7     # 上一帧权重，越大越平滑但延迟越高
